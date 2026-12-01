@@ -2,12 +2,12 @@
 
 namespace ErnestDefoe\TierLists\Tests\integration\api;
 
+use Carbon\Carbon;
 use ErnestDefoe\TierLists\TierList;
 use Flarum\Group\Group;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use Flarum\User\User;
-use Carbon\Carbon;
 use PHPUnit\Framework\Attributes\Test;
 
 class TierListTest extends TestCase

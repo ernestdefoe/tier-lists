@@ -18,7 +18,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * GET /api/tier-lists/{id}
+ * GET /api/tier-lists/{id}.
  *
  * The whole list, the crowd's average for each of its items (over the remix
  * family), the viewer's own ranking in the family (for "how you differ"),

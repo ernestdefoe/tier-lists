@@ -13,7 +13,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 
 /**
  * POST   /api/tier-lists/images/track  {url}  a picture the editor just uploaded to FoF Upload
- * DELETE /api/tier-lists/images        {url}  a picture removed in the editor before saving
+ * DELETE /api/tier-lists/images        {url}  a picture removed in the editor before saving.
  *
  * Both only touch the member's own uploads; deleting also needs the picture to
  * be unclaimed (no saved list has shown it) and unused.

@@ -1,7 +1,6 @@
 <?php
 
 use ErnestDefoe\TierLists\Images;
-use Flarum\Database\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Schema\Builder;
 

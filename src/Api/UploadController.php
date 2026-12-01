@@ -16,7 +16,7 @@ use Psr\Http\Message\UploadedFileInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * POST /api/tier-lists/images  (multipart, field `image`)  →  {url}
+ * POST /api/tier-lists/images  (multipart, field `image`)  →  {url}.
  *
  * The editor's own uploader, used when FoF Upload isn't enabled. The list that
  * shows the picture doesn't exist yet; an upload no list claims within a day

@@ -27,8 +27,8 @@ use Flarum\Api\Resource\ForumResource;
 use Flarum\Api\Schema;
 use Flarum\Extend;
 use Flarum\Foundation\Paths;
-use Flarum\Http\UrlGenerator;
 use Flarum\Gdpr\Extend\UserData;
+use Flarum\Http\UrlGenerator;
 use Illuminate\Console\Scheduling\Event as ScheduledEvent;
 
 return [

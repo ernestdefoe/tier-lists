@@ -12,7 +12,6 @@ use Flarum\Http\SlugManager;
 use Flarum\User\User;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Arr;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -20,7 +19,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 
 /**
  * GET /api/tier-lists?sort=new|popular|remixed&filter=all|templates|remixes|mine&author=<slug>&family=<id>&q=&offset=
- * GET /api/tier-lists?ids=1,2,3     (lists linked in posts: every item, one request per page)
+ * GET /api/tier-lists?ids=1,2,3     (lists linked in posts: every item, one request per page).
  *
  * A constant number of queries whatever the page size: the lists with their
  * authors, then ONE query each for the items, the viewer's likes, the

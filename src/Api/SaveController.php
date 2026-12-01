@@ -2,7 +2,6 @@
 
 namespace ErnestDefoe\TierLists\Api;
 
-use Carbon\Carbon;
 use ErnestDefoe\TierLists\Access;
 use ErnestDefoe\TierLists\Discussions;
 use ErnestDefoe\TierLists\Images;
@@ -25,7 +24,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 
 /**
  * POST  /api/tier-lists        a new list, or a remix ({parentId})
- * PATCH /api/tier-lists/{id}   the owner (or a moderator) edits it
+ * PATCH /api/tier-lists/{id}   the owner (or a moderator) edits it.
  *
  * Body: {title, description, tiers: [{label, color}], items: [{key, label, image, tier}],
  *        isTemplate, discussion}. Items arrive in the member's order; `tier` null = the pool.

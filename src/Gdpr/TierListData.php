@@ -42,6 +42,7 @@ class TierListData extends Type
         return $export;
     }
 
+    // resolve() in both: flarum/gdpr builds data types with `new`, so nothing can be injected.
     public function anonymize(): void
     {
         resolve(Cleanup::class)->anonymizeMember((int) $this->user->id);

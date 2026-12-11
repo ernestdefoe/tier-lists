@@ -27,7 +27,6 @@ use Flarum\Api\Resource\ForumResource;
 use Flarum\Api\Schema;
 use Flarum\Extend;
 use Flarum\Foundation\Paths;
-use Flarum\Gdpr\Extend\UserData;
 use Flarum\Http\UrlGenerator;
 use Illuminate\Console\Scheduling\Event as ScheduledEvent;
 
@@ -103,6 +102,6 @@ return [
 
     (new Extend\Conditional())
         ->whenExtensionEnabled('flarum-gdpr', fn () => [
-            (new UserData())->addType(TierListData::class),
+            (new \Flarum\Gdpr\Extend\UserData())->addType(TierListData::class),
         ]),
 ];

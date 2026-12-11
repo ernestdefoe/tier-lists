@@ -9,11 +9,13 @@ use Flarum\Foundation\Paths;
 use Flarum\Group\Group;
 use Flarum\Http\UrlGenerator;
 use Flarum\User\User;
+use Illuminate\Contracts\Bus\Dispatcher;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Contracts\Filesystem\Cloud;
 use Illuminate\Contracts\Filesystem\Factory;
 use Illuminate\Database\ConnectionInterface;
 use Intervention\Image\ImageManager;
+use Psr\Log\LoggerInterface;
 use RuntimeException;
 
 /**
@@ -54,6 +56,8 @@ class Images
         private readonly ImageManager $images,
         private readonly ConnectionInterface $db,
         private readonly ExtensionManager $extensions,
+        private readonly Dispatcher $bus,
+        private readonly LoggerInterface $log,
     ) {
         $this->disk = $filesystems->disk(self::DISK);
     }
@@ -326,11 +330,11 @@ class Images
         $admin = User::query()->whereHas('groups', fn ($q) => $q->where('groups.id', Group::ADMINISTRATOR_ID))->orderBy('users.id')->first();
 
         try {
-            resolve(\Illuminate\Contracts\Bus\Dispatcher::class)->dispatch(new \FoF\Upload\Commands\DeleteFile($file, $admin ?? new User()));
+            $this->bus->dispatch(new \FoF\Upload\Commands\DeleteFile($file, $admin ?? new User()));
 
             return true;
         } catch (\Throwable $e) {
-            resolve(\Psr\Log\LoggerInterface::class)->info('[tier-lists] FoF Upload file '.$file->uuid.' not deleted: '.$e->getMessage());
+            $this->log->info('[tier-lists] FoF Upload file '.$file->uuid.' not deleted: '.$e->getMessage());
 
             return false;
         }

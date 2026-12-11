@@ -1309,7 +1309,7 @@ export default class EditorPage extends Page {
 /** Upload one picture: to FoF Upload when the member may use it there, otherwise to this extension. */
 function send(file: File): Promise<string> {
   const body = new FormData();
-  if (app.forum.attribute('fof-upload.canUpload')) {
+  if ('fof-upload' in ((window as any).flarum.extensions ?? {}) && app.forum.attribute('fof-upload.canUpload')) {
     body.append('files[]', file);
     return app
       .request<any>({ method: 'POST', url: app.forum.attribute('apiUrl') + '/fof/upload', serialize: (raw: any) => raw, body, ...quiet })

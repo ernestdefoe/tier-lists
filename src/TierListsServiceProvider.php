@@ -13,7 +13,7 @@ class TierListsServiceProvider extends AbstractServiceProvider
         // console command): the cascade would delete the lists but leave their
         // pictures marked used and other lists' counters too high.
         User::deleting(function (User $user): void {
-            resolve(Cleanup::class)->deleteMember((int) $user->id);
+            $this->container->make(Cleanup::class)->deleteMember((int) $user->id);
         });
     }
 }

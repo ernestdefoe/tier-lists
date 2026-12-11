@@ -65,6 +65,11 @@
         "flarum/testing": "^2.0",
         "fof/upload": "^2.0"
     },
+    "suggest": {
+        "flarum/gdpr": "Tier lists in GDPR exports and erasure",
+        "flarum/tags": "A list's discussion goes in the tag the admin picks",
+        "fof/upload": "Pictures upload through FoF Upload when the member may use it"
+    },
     "scripts": {
         "test": [
             "@test:integration"

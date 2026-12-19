@@ -6,6 +6,7 @@ import LoadingIndicator from 'flarum/common/components/LoadingIndicator';
 import Icon from 'flarum/common/components/Icon';
 import Switch from 'flarum/common/components/Switch';
 import type Mithril from 'mithril';
+import { arrowStep, isRtl } from '../../common/kit/rtl';
 import { api, core, DEFAULT_TIERS, errorText, ink, listUrl, maxItems, quiet, t, tt, type Full } from '../api';
 
 /**
@@ -974,11 +975,14 @@ export default class EditorPage extends Page {
     if (!zone) return null;
     const tier = zone.dataset.zone === 'pool' ? null : Number(zone.dataset.zone);
     const uidDragged = this.drag!.uid;
+    const rtl = isRtl(zone);
 
     for (const tile of Array.from(zone.querySelectorAll<HTMLElement>('[data-uid]'))) {
       if (tile.dataset.uid === uidDragged) continue;
       const rect = tile.getBoundingClientRect();
-      if (y < rect.top || (y <= rect.bottom && x < rect.left + rect.width / 2)) return { tier, before: tile.dataset.uid! };
+      // "Before" is the tile's inline-start half: its right half on a right-to-left forum.
+      const startHalf = rtl ? x > rect.right - rect.width / 2 : x < rect.left + rect.width / 2;
+      if (y < rect.top || (y <= rect.bottom && startHalf)) return { tier, before: tile.dataset.uid! };
     }
     return { tier, before: null };
   }
@@ -1098,7 +1102,7 @@ export default class EditorPage extends Page {
       this.announceWhere(item);
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
-      const delta = e.key === 'ArrowLeft' ? -1 : 1;
+      const delta = arrowStep(e.key); // along the row as it reads: ArrowLeft is later on a right-to-left forum
       const to = index + delta;
       if (to < 0 || to >= row.length) return;
       const others = row.filter((other) => other !== item);

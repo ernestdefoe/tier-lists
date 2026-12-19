@@ -110,7 +110,7 @@
 
 .TierTile-crowd {
   position: absolute;
-  right: 2px;
+  inset-inline-end: 2px;
   bottom: 2px;
   padding: 1px 4px;
   border-radius: 4px;
@@ -130,7 +130,7 @@
 
 .TierTile--text .TierTile-crowd {
   position: static;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   flex: 0 0 auto;
 }
 
@@ -265,7 +265,7 @@ a.TierByline:hover {
   cursor: pointer;
 
   .icon {
-    margin-right: 4px;
+    margin-inline-end: 4px;
   }
 
   &:hover,
@@ -560,7 +560,8 @@ a.TierCard-peek {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 10px 4px 4px;
+    padding-block: 4px;
+    padding-inline: 4px 10px;
     border-radius: 999px;
     background: var(--control-bg);
     color: var(--control-color);
@@ -752,7 +753,7 @@ a.TierCard-peek {
   color: var(--muted-color);
 
   .Button {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }
 
@@ -843,7 +844,7 @@ a.TierCard-peek {
 
 .TierGhost {
   position: fixed;
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
   margin: 0;
   z-index: 10000;
@@ -1136,4 +1137,10 @@ a.TierCard-peek {
     border-radius: 16px 16px 0 0;
     padding-bottom: calc(14px + env(safe-area-inset-bottom));
   }
+}
+
+// The back link's arrow points along the reading direction.
+.TierListPage-back .fa-arrow-left:dir(rtl),
+.TierListsPage p > a > .fa-arrow-left:dir(rtl) {
+  transform: scaleX(-1);
 }

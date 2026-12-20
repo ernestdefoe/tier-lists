@@ -844,7 +844,9 @@ a.TierCard-peek {
 
 .TierGhost {
   position: fixed;
-  inset-inline-start: 0;
+  // rtl: physical. The origin of the drag: the JS moves the ghost with
+  // translate(clientX - offset), counted from the LEFT edge in either direction.
+  left: 0;
   top: 0;
   margin: 0;
   z-index: 10000;
